@@ -156,5 +156,36 @@
 
 <script src="assets/site.js?v=8"></script>
   <script data-goatcounter="https://amindriss.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+  /* Suivi Umami : sections vues, clics, temps passe */
+  (function () {
+    function track(name, data) { if (window.umami) umami.track(name, data); }
+    var seen = {};
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var id = e.target.id;
+          if (e.isIntersecting && !seen[id]) { seen[id] = true; track('section-' + id); }
+        });
+      }, { rootMargin: '0px 0px -50% 0px' });
+      ['projets', 'parcours', 'contact'].forEach(function (id) {
+        var el = document.getElementById(id); if (el) obs.observe(el);
+      });
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      if (/\.pdf$/i.test(h)) track('pdf', { fichier: h.split('/').pop() });
+      else if (/linkedin\.com/.test(h)) track('linkedin');
+      else if (/^mailto:/.test(h)) track('email');
+      else if (/^tel:/.test(h)) track('telephone');
+      else if (/^https?:/.test(h)) track('lien-externe', { url: h });
+    });
+    [30, 60, 120, 300].forEach(function (s) {
+      setTimeout(function () { if (!document.hidden) track('temps-' + s + 's'); }, s * 1000);
+    });
+  })();
+  </script>
 </body>
 </html>
