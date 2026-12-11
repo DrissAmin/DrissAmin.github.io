@@ -287,3 +287,17 @@ p { margin: 0 0 1em; }
   .nav .nav-cv { padding: 5px 8px; }
   .lang button { padding: 4px 7px; }
 }
+
+
+/* Outils et certification */
+.toolgroups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--ink); padding-top: 20px; }
+.toolgroups h3 { font-family: var(--display); font-size: var(--step-1); font-weight: 600; margin: 0 0 10px; }
+.toolchips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.toolchips li { display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 500; padding: 5px 12px; border: 1px solid var(--line); background: var(--white); border-radius: 2px; }
+.toolchips svg { display: block; flex: none; width: 18px; height: 18px; fill: currentColor; }
+.cert { display: flex; gap: 20px; align-items: flex-start; margin-top: 32px; padding: 20px 24px; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--signal); }
+.cert .cert-logo { flex: none; width: 96px; height: 96px; fill: var(--ink); }
+.cert h3 { font-family: var(--display); font-size: var(--step-1); font-weight: 600; margin: 0 0 8px; }
+.cert p { margin: 0 0 8px; color: var(--steel); }
+@media (max-width: 900px) { .toolgroups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .toolgroups { grid-template-columns: 1fr; } .cert { flex-direction: column; } }
